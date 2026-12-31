@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Magnifying glass over plain lines of text">
+  <rect width="128" height="128" rx="28" fill="#1f4e5f"/>
+  <g fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round">
+    <circle cx="56" cy="56" r="33"/>
+    <path d="M81 81 L103 103"/>
+    <path d="M42 48 H70 M42 64 H60"/>
+  </g>
+</svg>

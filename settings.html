@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Clickbait Shield settings</title>
+<style>
+  :root { color-scheme: light dark; --line: light-dark(#d5d9dd, #44484d); --quiet: light-dark(#5a6167, #a5acb3); --blue: light-dark(#175cbe, #8ab8ff); }
+  body { font: 15px/1.5 system-ui, sans-serif; width: 340px; margin: 0 auto; padding: 20px; box-sizing: content-box; }
+  h1 { font-size: 18px; margin: 0 0 16px; }
+  h2 { font-size: 15px; margin: 28px 0 0; padding-top: 20px; border-top: 1px solid var(--line); }
+  #optional { font-weight: 400; color: var(--quiet); }
+  code { display: block; font-size: 12px; padding: 8px; margin-top: 4px; border: 1px solid var(--line); border-radius: 6px; overflow-wrap: anywhere; user-select: all; }
+  [hidden] { display: none !important; }
+  label { display: block; font-weight: 600; margin-top: 18px; }
+  label.row { display: flex; gap: 8px; align-items: center; margin-top: 0; }
+  input:not([type=checkbox]), select { width: 100%; box-sizing: border-box; font: inherit; padding: 8px; margin-top: 4px; border: 1px solid var(--line); border-radius: 6px; background: transparent; color: inherit; }
+  option { background: Canvas; color: CanvasText; }
+  p { margin: 4px 0 0; color: var(--quiet); font-size: 13px; }
+  a { color: var(--blue); }
+  button { font: inherit; font-weight: 600; padding: 8px 14px; margin-top: 10px; border-radius: 6px; border: 1px solid var(--line); background: transparent; color: inherit; cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+  #status { min-height: 20px; color: inherit; }
+</style>
+<h1>Clickbait Shield for YouTube</h1>
+<label class="row"><input type="checkbox" id="enabled"> Turned on</label>
+
+<h2>AI service</h2>
+<label for="provider">Who writes the summaries?</label>
+<select id="provider">
+  <option value="gemini">Google Gemini</option>
+  <option value="claude">Claude</option>
+  <option value="ollama">Ollama (runs on this computer)</option>
+  <option value="custom">Other (OpenAI, OpenRouter, LM Studio…)</option>
+</select>
+<p id="about"></p>
+
+<div id="urlRow"><label for="url">Address</label>
+<input id="url" spellcheck="false" autocomplete="off"></div>
+
+<div id="keyRow"><label for="key">API key <span id="optional">(leave empty if not needed)</span></label>
+<input type="password" id="key" autocomplete="off" spellcheck="false"></div>
+
+<label for="model">Model</label>
+<input id="model" list="models" spellcheck="false" autocomplete="off">
+<datalist id="models"></datalist>
+
+<button id="connect">Save and test</button>
+<button id="removeKey">Remove key</button>
+<p id="status" role="status"></p>
+<div id="ollamaHelp" hidden>
+  <p>Ollama blocks browser extensions until you allow them. Quit Ollama, run the line for your computer, then open Ollama again.</p>
+  <p>Windows (Command Prompt):</p><code>setx OLLAMA_ORIGINS "chrome-extension://<span class="id"></span>"</code>
+  <p>Mac (Terminal):</p><code>launchctl setenv OLLAMA_ORIGINS "chrome-extension://<span class="id"></span>"</code>
+</div>
+
+<h2>Search page</h2>
+<label for="auto">Summarize automatically</label>
+<select id="auto">
+  <option value="0">Only when I click</option><option value="3">First 3 results</option>
+  <option value="5">First 5 results</option><option value="8">First 8 results</option>
+</select>
+<label for="perPage">Results before "Show more"</label>
+<select id="perPage"><option>5</option><option>8</option><option>12</option></select>
+<label for="language">Summary language</label>
+<select id="language">
+  <option>English</option><option>Hindi</option>
+  <option value="Hinglish (Hindi in Latin letters)">Hinglish</option>
+  <option value="the same language as the transcript">Same as the video</option>
+</select>
+<script src="defaults.js"></script>
+<script src="settings.js"></script>
+</html>
